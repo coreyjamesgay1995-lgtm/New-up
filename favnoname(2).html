@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run for Recovery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header img {
+      max-width: 220px;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+      color: #ffd54f;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input[type="date"] {
+      background: #fff;
+      color: #333;
+    }
+
+    button {
+      background: #ffca28;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffc107;
+      transform: scale(1.05);
+    }
+
+    #output {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    a {
+      color: #ffeb3b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- 👇 Replace "logo.png" with your actual uploaded filename -->
+    <img src="logo.png" alt="Run for Recovery Logo">
+    <p>One Day at a Time</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Sober Tracker -->
+    <section>
+      <h2>Sober Date Tracker</h2>
+      <p>Enter your sober date below:</p>
+      <input type="date" id="soberDate">
+      <br>
+      <button onclick="saveDate()">Save My Date</button>
+      <div id="output"></div>
+    </section>
+
+    <!-- Daily Reflection -->
+    <section>
+      <h2>Daily Reflection</h2>
+      <p><em>From Alcoholics Anonymous – click below for today’s reading:</em></p>
+      <a href="https://www.aa.org/daily-reflections" target="_blank">Read Today’s AA Reflection</a>
+      <p style="margin-top:20px;">✨ Your encouragement today: </p>
+      <div id="summary"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    © 2025 Run for Recovery — Building strength one day at a time
+  </footer>
+
+  <script>
+    // --- Sober Tracker ---
+    function saveDate() {
+      const date = document.getElementById("soberDate").value;
+      if (date) {
+        localStorage.setItem("soberDate", date);
+        calculate();
+      }
+    }
+
+    function calculate() {
+      const saved = localStorage.getItem("soberDate");
+      if (saved) {
+        const start = new Date(saved);
+        const now = new Date();
+        const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        document.getElementById("output").innerText = 
+          `🎉 You have been sober for ${diffDays} day${diffDays !== 1 ? "s" : ""}!`;
+      }
+    }
+
+    window.onload = calculate;
+
+    // --- Reflection Messages ---
+    const reflections = [
+      "Keep moving forward, one step at a time.",
+      "Progress matters more than perfection.",
+      "Each day sober is a gift worth celebrating.",
+      "Recovery brings strength, clarity, and peace.",
+      "You are proof that change is possible."
+    ];
+    const day = new Date().getDate();
+    document.getElementById("summary").innerText =
+      reflections[day % reflections.length];
+  </script>
+</body>
+</html>
